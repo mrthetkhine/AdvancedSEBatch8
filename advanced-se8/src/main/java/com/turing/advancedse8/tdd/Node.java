@@ -31,6 +31,21 @@ public class Node {
 	public void setRight(Node right) {
 		this.right = right;
 	}
-	
-
+	public boolean isLeaf()
+	{
+		return this.left == null && this.right == null;
+	}
+	public boolean isLeftChild()
+	{
+		return this.parent!=null && this.parent.getLeft()==this;
+	}
+	public boolean isRightChild()
+	{
+		return this.parent!=null && this.parent.getRight()==this;
+	}
+	public boolean haveSingleChild()
+	{
+		return (this.left == null && this.right!=null)
+				||(this.left != null && this.right==null);
+	}
 }
