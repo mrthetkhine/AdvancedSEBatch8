@@ -177,25 +177,94 @@ BinarySearchTree tree =new BinarySearchTree();
 	}
 	/*
 	 * 		100
-	 * 		  \	
-	 * 	      150  
-	 * 	  
+	 * 		/  \	
+	 * 	   60  120  
+	 * 	  / \
+	 * 	15  70
+	 * 		/
+	 * 		65
+	 * 		 \	
+	 * 	  	  68
+	 * delete 70
 	 * -----------------
 	 * 
-	 * 		150
+	 * 		100
+	 * 		/  \	
+	 * 	   60  120  
+	 * 	  / \
+	 * 	15  68
+	 * 		/
+	 * 		65
+	 * 		
 	 * 	
 	 * 	
 	 **/
 	@Test
-	void testDeleteSingleChildWithDepth()
+	void testDeleteCaseIIIPrecessor()
 	{
 		tree.insert(100);
-		tree.insert(150);
+		tree.insert(60);
+		tree.insert(120);
+		tree.insert(15);
+		tree.insert(70);
+		tree.insert(65);
+		tree.insert(68);
 		
-		tree.delete(100);
+		tree.delete(70);
 		
 		Iterator<Node> iterator = tree.preOrderIterator();
-		assertEquals(150,iterator.next().value);
+		assertEquals(100,iterator.next().value);
+		assertEquals(60,iterator.next().value);
+		assertEquals(15,iterator.next().value);
+		assertEquals(68,iterator.next().value);
+		assertEquals(65,iterator.next().value);
+		assertEquals(120,iterator.next().value);
+		
+		assertFalse(iterator.hasNext());
+	}
+	/*
+	 * 		100
+	 * 		/  \	
+	 * 	   60  120  
+	 * 	  / \
+	 * 	15  70
+	 * 		/
+	 * 		65
+	 * 		 \	
+	 * 	  	  68
+	 * delete 60
+	 * -----------------
+	 * 
+	 * 		100
+	 * 		/  \	
+	 * 	   65  120  
+	 * 	  / \
+	 * 	15  70
+	 * 		/
+	 * 		68
+	 * 	
+	 * 	
+	 **/
+	@Test
+	void testDeleteCaseIIISuccessor()
+	{
+		tree.insert(100);
+		tree.insert(60);
+		tree.insert(120);
+		tree.insert(15);
+		tree.insert(70);
+		tree.insert(65);
+		tree.insert(68);
+		
+		tree.delete(60);
+		
+		Iterator<Node> iterator = tree.preOrderIterator();
+		assertEquals(100,iterator.next().value);
+		assertEquals(65,iterator.next().value);
+		assertEquals(15,iterator.next().value);
+		assertEquals(70,iterator.next().value);
+		assertEquals(68,iterator.next().value);
+		assertEquals(120,iterator.next().value);
 		
 		assertFalse(iterator.hasNext());
 	}

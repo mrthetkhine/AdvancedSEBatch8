@@ -116,26 +116,67 @@ public class BinarySearchTree {
 		}
 		else if(node.isLeaf())
 		{
-			deleteLeaftNode(node);
+			this.deleteLeafNode(node);
 		}
-		else if(node.haveSingleChild())
+		else if(node.haveSingleChild())//Case II
 		{
-			if(node.getLeft() != null)
-			{
-				int temp = node.getLeft().value;
-				this.delete(temp);
-				node.value= temp;
-			}
-			else
-			{
-				int temp = node.getRight().value;
-				this.delete(temp);
-				node.value= temp;
-			}
+			this.deleteSingleChild(node);
+		}
+		else //Case III
+		{
+			System.out.println("Case III");
+			this.deleteNonSingleChild(node);
+		}
+	}
+	private void deleteNonSingleChild(Node node) {
+		if(node.getRight()!=null)//Successor case
+		{
+			System.out.println("Successor");
+			this.replaceWithSuccessor(node);
+		}
+		else//predecessor
+		{
+			//System.out.println("predecessor case");
+			this.replaceWithPredecessor(node);
+		}
+	}
+	private void replaceWithPredecessor(Node node) {
+		Node predecessor = node.left;
+		while(predecessor.getRight()!=null)
+		{
+			predecessor = predecessor.getRight();
+		}
+		//System.out.println("Predecessor "+predecessor.value);
+		int temp = predecessor.value;
+		this.delete(temp);
+		node.value = temp;
+	}
+	private void replaceWithSuccessor(Node node) {
+		Node successor = node.right;
+		while(successor.getLeft() != null)
+		{
+			successor = successor.getLeft();
+		}
+		int temp = successor.value;
+		this.delete(temp);
+		node.value = temp;
+	}
+	private void deleteSingleChild(Node node) {
+		if(node.getLeft() != null)
+		{
+			int temp = node.getLeft().value;
+			this.delete(temp);
+			node.value= temp;
+		}
+		else
+		{
+			int temp = node.getRight().value;
+			this.delete(temp);
+			node.value= temp;
 		}
 	}
 	//case I 
-	private void deleteLeaftNode(Node node) {
+	private void deleteLeafNode(Node node) {
 		Node parent = node.parent;
 		if(node.isLeftChild())
 		{

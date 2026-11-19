@@ -45,7 +45,7 @@ public class Node {
 	}
 	public boolean haveSingleChild()
 	{
-		return (this.left == null && this.right!=null)
-				||(this.left != null && this.right==null);
+		return (this.left == null && (this.right!=null && this.right.isLeaf()))
+				||((this.left != null && this.left.isLeaf()) && this.right==null);
 	}
 }
