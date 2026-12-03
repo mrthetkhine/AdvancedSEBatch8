@@ -2,11 +2,11 @@ package com.turing.advancedse8.tdd.kata;
 
 import org.junit.jupiter.api.Test;
 
-import com.turing.advancedse4.refactoring.kata.gliderose.GildedRose;
-import com.turing.advancedse4.refactoring.kata.gliderose.Item;
+import com.turing.advancedse8.refactoring.GildedRose;
+import com.turing.advancedse8.refactoring.Item;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static com.turing.advancedse4.refactoring.kata.gliderose.GildedRose.*;
+
 class GildedRoseTest {
 
 	
@@ -31,8 +31,8 @@ class GildedRoseTest {
     @Test
     void testSulfurasItem() {
         Item[] items = new Item[] { 
-        		  new Item("Sulfuras, Hand of Ragnaros", 0, 80), //
-                  new Item("Sulfuras, Hand of Ragnaros", -1, 80),};
+        		  new Item(GildedRose.SULFURAS, 0, 80), //
+                  new Item(GildedRose.SULFURAS, -1, 80),};
         GildedRose app = new GildedRose(items);
         app.update();
         assertEquals(0, app.items[0].sellIn);
@@ -44,9 +44,9 @@ class GildedRoseTest {
     @Test
     void testBackstageItem() {
         Item[] items = new Item[] { 
-        		   new Item("Backstage passes to a TAFKAL80ETC concert", 15, 20),
-                   new Item("Backstage passes to a TAFKAL80ETC concert", 10, 49),
-                   new Item("Backstage passes to a TAFKAL80ETC concert", 5, 49),};
+        		   new Item(GildedRose.BACKSTAGE, 15, 20),
+                   new Item(GildedRose.BACKSTAGE, 10, 49),
+                   new Item(GildedRose.BACKSTAGE, 5, 49),};
         GildedRose app = new GildedRose(items);
         app.update();
       
@@ -63,7 +63,7 @@ class GildedRoseTest {
     @Test
     void testAgeBrie() {
         Item[] items = new Item[] { 
-        		   new Item(AGED_BRIE, 15, 20),
+        		   new Item("Aged Brie", 15, 20),
                  };
         GildedRose app = new GildedRose(items);
         app.update();
