@@ -7,13 +7,13 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
-public class WebServer {
+public class HttpServer {
 
 	int port;
 	ServerSocket serverSocket;
 	
 	boolean running = false;
-	public WebServer(int port)
+	public HttpServer(int port)
 	{
 		this.port =port;
 		try {
@@ -54,7 +54,7 @@ public class WebServer {
 	}
 	public static void main(String[]args)
 	{
-		WebServer webServer = new WebServer(8000);
+		HttpServer webServer = new HttpServer(8000);
 		
 		CompletableFuture.runAsync(() -> {
 		    // Background task (e.g., logging, sending an email)
