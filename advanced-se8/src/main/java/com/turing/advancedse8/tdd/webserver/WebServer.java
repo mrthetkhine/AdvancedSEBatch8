@@ -26,9 +26,9 @@ public class WebServer {
 			while(this.running)
 			{
 				Socket client = this.serverSocket.accept();
-				HttpRequest request = this.requestParser.parse(client.getInputStream());
+				HandlerThread thread = new HandlerThread(client);
+				thread.start();
 				
-				System.out.println("request "+request);
 			}
 			
 		}
