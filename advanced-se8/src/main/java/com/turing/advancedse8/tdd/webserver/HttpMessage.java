@@ -9,11 +9,11 @@ public class HttpMessage {
 	
 	HashMap<String,String> headers = new HashMap<>();
 	
-	void addHeader(String header,String value)
+	public void addHeader(String header,String value)
 	{
 		this.headers.put(header, value);
 	}
-	String getHeader(String header)
+	public String getHeader(String header)
 	{
 		return this.headers.get(header);
 	}

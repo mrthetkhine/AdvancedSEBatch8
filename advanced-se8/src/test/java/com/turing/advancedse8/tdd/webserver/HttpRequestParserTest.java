@@ -95,6 +95,34 @@ public class HttpRequestParserTest {
 	}
 	
 	@Test
+	void testPostRequestWithBody()
+	{
+		String body= "a=2&b=3";
+		String request = "POST / HTTP/1.1\r\n"
+						 +"Content-Type: application/x-www-form-urlencoded\r\n"
+						 +"Host: localhost\r\n"
+						 +"Accept: */*\r\n"
+						 +"Content-Length: "+body.length()+"\r\n"
+						 +"\r\n"
+						 +body;
+				
+		InputStream in = createInputStream(request);
+		HttpRequest httpRequest = parser.parse(in);
+		
+		assertEquals(POST,httpRequest.getHttpMethod());
+		assertEquals("/",httpRequest.getUrl());
+		assertEquals(HTTP_1_1,httpRequest.getHttpVersion());
+		
+		assertEquals("application/x-www-form-urlencoded",httpRequest.getHeader("Content-Type"));
+		assertEquals("localhost",httpRequest.getHeader("Host"));
+		assertEquals("*/*",httpRequest.getHeader("Accept"));
+		
+		assertEquals(body,httpRequest.getBody());
+		
+		assertEquals("2",httpRequest.getFormVariable("a"));
+		assertEquals("3",httpRequest.getFormVariable("b"));
+	}
+	@Test
 	void testInvalidRequest()
 	{
 		String body= "{}";
@@ -111,7 +139,6 @@ public class HttpRequestParserTest {
 		assertThrows(Exception.class,()->{
 			HttpRequest httpRequest = parser.parse(in);
 		});
-		
 		
 		
 	}

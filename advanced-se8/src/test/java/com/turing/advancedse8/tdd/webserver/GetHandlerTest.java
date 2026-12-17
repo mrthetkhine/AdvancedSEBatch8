@@ -7,8 +7,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-public class ResponseHandlerTest {
-	ResponseHandler handler = new ResponseHandler();
+import com.turing.advancedse8.tdd.webserver.handler.RequestHandler;
+
+public class GetHandlerTest {
+	RequestHandler handler = new RequestHandler();
 	
 	private HttpRequest createHttpGetRequest() {
 		HttpRequest request = new HttpRequest();

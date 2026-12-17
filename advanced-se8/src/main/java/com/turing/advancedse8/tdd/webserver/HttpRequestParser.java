@@ -35,6 +35,22 @@ public class HttpRequestParser {
 			
 			String body = new String(bytes);
 			request.setBody(body);
+			
+			parseFormVariables(request, body);
+		}
+	}
+	private void parseFormVariables(HttpRequest request, String body) {
+		String contentType = request.getHeader("Content-Type");
+		if(contentType !=null && contentType.equals("application/x-www-form-urlencoded"))
+		{
+			String[] variables = body.split("&");
+			for(String variable: variables)
+			{
+				String data [] = variable.split("=");
+				String name = data[0];
+				String value = data[1];
+				request.setFormVariable(name, value);
+			}
 		}
 	}
 	private void parseStatusLine(HttpRequest request, DataInputStream dIn) throws IOException {

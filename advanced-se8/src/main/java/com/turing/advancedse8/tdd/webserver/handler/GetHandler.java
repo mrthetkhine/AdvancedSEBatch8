@@ -1,30 +1,16 @@
-package com.turing.advancedse8.tdd.webserver;
+package com.turing.advancedse8.tdd.webserver.handler;
 
-import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 
-public class ResponseHandler {
-	public static String WEB_ROOT = "../WebRoot";
-	
-	ContentTypeResolver contentTypeResolver = new ContentTypeResolver();
-	
-	public HttpResponse handle(HttpRequest request) {
-		HttpResponse response = new HttpResponse();
-		
-		switch(request.getHttpMethod())
-		{
-			case "GET":
-				this.handleGetRequest(request,response);
-				
-		}
-		
-		return response;
-	}
-	
-	void handleGetRequest(HttpRequest request, HttpResponse response)
-	{
+import com.turing.advancedse8.tdd.webserver.HttpRequest;
+import com.turing.advancedse8.tdd.webserver.HttpResponse;
+
+public class GetHandler extends HttpRequestHandler {
+
+	@Override
+	public void handle(HttpRequest request, HttpResponse response) {
 		String url = request.getUrl();
 		
 		String fileName =url;
@@ -56,6 +42,6 @@ public class ResponseHandler {
 			e.printStackTrace();
 		}
 		
-		
 	}
+
 }
